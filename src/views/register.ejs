@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chirp — Cadastro</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-hero">
+      <div class="hero-content">
+        <div class="hero-logo">🐦</div>
+        <h2 class="hero-title">Chirp</h2>
+        <p class="hero-subtitle">Crie sua conta e comece a postar</p>
+      </div>
+    </div>
+    <div class="auth-form-side">
+      <div class="auth-card">
+        <h1>Criar conta</h1>
+        <p class="subtitle">Junte-se ao Chirp hoje.</p>
+
+        <% if (error) { %>
+          <div class="error-message">⚠️ <%= error %></div>
+        <% } %>
+
+        <form method="POST" action="/register">
+          <div class="form-group">
+            <label for="name">Nome</label>
+            <input type="text" id="name" name="name" placeholder="Seu nome" required>
+          </div>
+          <div class="form-group">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="password">Senha</label>
+            <input type="password" id="password" name="password" placeholder="Crie uma senha" required>
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword">Confirmar senha</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Repita a senha" required>
+          </div>
+          <button type="submit" class="btn-primary">Cadastrar</button>
+        </form>
+
+        <p class="auth-link">Já tem conta? <a href="/login">Faça login</a></p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chirp — Página Inicial</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-logo">🐦</div>
+      <nav class="sidebar-nav">
+        <a href="/" class="nav-item active">
+          <span class="nav-icon">🏠</span>
+          <span>Página Inicial</span>
+        </a>
+        <a href="/logout" class="nav-item">
+          <span class="nav-icon">🚪</span>
+          <span>Sair</span>
+        </a>
+      </nav>
+      <div class="sidebar-profile">
+        <div class="sidebar-avatar"><%= user.name.charAt(0).toUpperCase() %></div>
+        <div class="sidebar-profile-info">
+          <div class="sidebar-profile-name"><%= user.name %></div>
+          <div class="sidebar-profile-email"><%= user.email %></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-feed">
+      <div class="feed-header">
+        <h1>Página Inicial</h1>
+      </div>
+
+      <div class="compose-box">
+        <div class="compose-avatar"><%= user.name.charAt(0).toUpperCase() %></div>
+        <form method="POST" action="/post" class="compose-form">
+          <textarea name="content" class="compose-input" placeholder="O que está acontecendo?" maxlength="280" required></textarea>
+          <div class="compose-actions">
+            <button type="submit" class="btn-primary btn-small">Postar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="feed-posts">
+        <% if (posts.length === 0) { %>
+          <div class="empty-state">
+            <div class="emoji">📝</div>
+            <h3>Nenhum post ainda</h3>
+            <p>Seja o primeiro a postar algo!</p>
+          </div>
+        <% } %>
+
+        <% posts.forEach(function(post) { %>
+          <article class="post">
+            <div class="post-avatar"><%= post.user.name.charAt(0).toUpperCase() %></div>
+            <div class="post-content">
+              <div class="post-header">
+                <span class="post-name"><%= post.user.name %></span>
+                <% if (post.userId === user.id) { %>
+                  <form method="POST" action="/delete/<%= post.id %>" class="delete-form">
+                    <button type="submit" class="delete-btn" title="Excluir">✕</button>
+                  </form>
+                <% } %>
+              </div>
+              <div class="post-text"><%= post.content %></div>
+              <div class="post-actions">
+                <button type="button" class="action-btn" onclick="toggleComment(<%= post.id %>)">
+                  💬 <span><%= post.comments.length || '' %></span>
+                </button>
+                <form method="POST" action="/like/<%= post.id %>" style="display:inline">
+                  <button type="submit" class="action-btn">
+                    ❤️ <span><%= post.likes || '' %></span>
+                  </button>
+                </form>
+              </div>
+              <div class="comment-box" id="comment-box-<%= post.id %>" style="display:none;">
+                <form method="POST" action="/comment/<%= post.id %>" class="comment-form">
+                  <input type="text" name="text" placeholder="Escreva um comentário..." class="comment-input" required>
+                  <button type="submit" class="btn-primary btn-small">Enviar</button>
+                </form>
+              </div>
+              <% if (post.comments.length > 0) { %>
+                <div class="comments-section">
+                  <% post.comments.forEach(function(c) { %>
+                    <div class="comment">
+                      <div class="comment-avatar"><%= c.userName.charAt(0).toUpperCase() %></div>
+                      <div class="comment-body">
+                        <span class="comment-author"><%= c.userName %></span>
+                        <span class="comment-text"><%= c.text %></span>
+                      </div>
+                    </div>
+                  <% }) %>
+                </div>
+              <% } %>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    </main>
+
+  </div>
+  <script src="/js/script.js"></script>
+</body>
+</html>
