@@ -1,6 +1,6 @@
 # Chirp — Rede Social Minimalista
 
-![GitHub repo size](https://img.shields.io/github/repo-size/GabrielPittaBr/Autenticacao_e_Controle_de_Acesso_MVC_Express_Session?style=for-the-badge&color=8A2BE2)
+![GitHub repo size](https://img.shields.io/github/repo-size/GabrielPittaBr/chirp_social_media?style=for-the-badge&color=8A2BE2)
 ![Node.js Version](https://img.shields.io/badge/Node.js-18%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Express Version](https://img.shields.io/badge/Express-5.x-000000?style=for-the-badge&logo=express&logoColor=white)
 
@@ -8,11 +8,25 @@ Uma rede social minimalista inspirada no Twitter, desenvolvida com arquitetura *
 
 ---
 
+## 🖼️ Demonstração
+
+![Tela de Login do Chirp](https://res.cloudinary.com/do3wgxuwp/image/upload/v1781791980/Captura_de_tela_2026-06-18_111138_gks3ar.png)
+
+---
+
 ## 🛠️ Stack Tecnológica
 
 O projeto foi construído utilizando as seguintes ferramentas:
 
-* **Runtime:** Node.js (v18+)
+<div align="center">
+  <img src="https://res.cloudinary.com/do3wgxuwp/image/upload/v1781791962/nodejs-new-pantone-black_bcz9xu.png" alt="Node.js" height="60" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="https://res.cloudinary.com/do3wgxuwp/image/upload/v1781792184/express-js-logo-png_seeklogo-339850_xuxjlr.png" alt="Express.js" height="60" />
+</div>
+
+<br/>
+
+* **Runtime:** Node.js (v24.x+)
 * **Framework Web:** Express 5.x
 * **Template Engine:** EJS (Embedded JavaScript)
 * **Autenticação:** Express-Session (sessões HTTP com cookies)
@@ -104,7 +118,7 @@ npm start
 
 O servidor será iniciado e estará acessível em: **http://localhost:3000**
 
-> **💡 Dica:** A aplicação utiliza armazenamento em memória, portanto todos os dados (usuários e postagens) são reiniciados a cada vez que o servidor é reiniciado.
+> **💡 Aviso:** A aplicação utiliza armazenamento em memória, portanto todos os dados (usuários e postagens) são reiniciados a cada vez que o servidor é reiniciado.
 
 ---
 
@@ -137,7 +151,6 @@ A sessão é configurada no arquivo `app.js` com os seguintes parâmetros:
 | `cookie.maxAge`    | `900000` (15 min)  | Tempo de vida do cookie de sessão                 |
 | `cookie.httpOnly`  | `true`             | Impede acesso ao cookie via JavaScript do cliente |
 
-> ⚠️ **Importante:** Em ambiente de produção, substitua a chave secreta por uma variável de ambiente (`process.env.SESSION_SECRET`) e habilite `cookie.secure: true` com HTTPS.
 
 ---
 
@@ -162,7 +175,3 @@ npx jsdoc src/models/userModels.js src/controllers/*.js -d docs
 * **Gabriel Pitta** — *Desenvolvimento Full Stack* — [GitHub](https://github.com/GabrielPittaBr)
 
 ---
-
-## 📄 Licença
-
-Este projeto está sob a licença **ISC**. Consulte o arquivo `package.json` para mais detalhes.
