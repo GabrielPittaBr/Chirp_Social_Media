@@ -68,7 +68,7 @@
               </div>
               <div class="post-text"><%= post.content %></div>
               <div class="post-actions">
-                <button type="button" class="action-btn" onclick="toggleComment(<%= post.id %>)">
+                <button type="button" class="action-btn" onclick="toggleComment('<%= post.id %>')">
                   💬 <span><%= post.comments.length || '' %></span>
                 </button>
                 <form method="POST" action="/like/<%= post.id %>" style="display:inline">
